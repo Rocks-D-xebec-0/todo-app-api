@@ -3,6 +3,8 @@ package com.bouali.todo.dto;
 import com.bouali.todo.model.Todo;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -18,8 +20,12 @@ public class TodoDto {
 
     private Long id;
 
+    // VALIDATION FIX #1: Add input validation annotations for Todo data
+    @NotBlank(message = "Title is required")
+    @Size(min = 3, max = 255, message = "Title must be between 3 and 255 characters")
     private String title;
 
+    @Size(max = 1000, message = "Description must not exceed 1000 characters")
     private String description;
 
     private ZonedDateTime startDate;
