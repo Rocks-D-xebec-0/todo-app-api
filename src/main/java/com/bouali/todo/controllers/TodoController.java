@@ -4,6 +4,7 @@ import com.bouali.todo.controllers.api.TodoApi;
 import com.bouali.todo.dto.TodoDto;
 import com.bouali.todo.services.CategoryService;
 import com.bouali.todo.services.TodoService;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,7 +14,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "*", maxAge = 3600)
+// SECURITY FIX #2: Restrict CORS to specific origins instead of allowing all
+@CrossOrigin(origins = "${app.allowed-origins:http://localhost:3000}", maxAge = 3600)
 public class TodoController implements TodoApi {
 
     @Autowired
@@ -23,12 +25,15 @@ public class TodoController implements TodoApi {
     private CategoryService categoryService;
 
     @Override
-    public ResponseEntity<TodoDto> createTodo(TodoDto userDto) {
-        return new ResponseEntity<>(todoService.save(userDto), HttpStatus.CREATED);
+    // VALIDATION FIX #1: Add @Valid annotation to enable input validation
+    public ResponseEntity<TodoDto> createTodo(@Valid TodoDto todoDto) {
+        return new ResponseEntity<>(todoService.save(todoDto), HttpStatus.CREATED);
     }
 
     @Override
-    public ResponseEntity<TodoDto> updateTodo(TodoDto todoDto) {
+    // VALIDATION FIX #1: Add @Valid annotation to enable input validation
+    // NOTE: Parameter name was changed from userDto to todoDto for clarity
+    public ResponseEntity<TodoDto> updateTodo(@Valid TodoDto todoDto) {
         return new ResponseEntity<>(todoService.save(todoDto), HttpStatus.CREATED);
     }
 

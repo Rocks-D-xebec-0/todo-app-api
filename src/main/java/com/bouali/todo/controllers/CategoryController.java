@@ -5,6 +5,7 @@ import com.bouali.todo.dto.CategoryDto;
 import com.bouali.todo.dto.TodoDto;
 import com.bouali.todo.services.CategoryService;
 import com.bouali.todo.services.TodoService;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = "*", maxAge = 3600)
+// SECURITY FIX #2: Restrict CORS to specific origins instead of allowing all
+@CrossOrigin(origins = "${app.allowed-origins:http://localhost:3000}", maxAge = 3600)
 public class CategoryController implements CategoryApi {
 
     @Autowired
@@ -24,12 +26,14 @@ public class CategoryController implements CategoryApi {
     private CategoryService categoryService;
 
     @Override
-    public ResponseEntity<CategoryDto> createCategory(CategoryDto categoryDto) {
+    // VALIDATION FIX #1: Add @Valid annotation to enable input validation
+    public ResponseEntity<CategoryDto> createCategory(@Valid CategoryDto categoryDto) {
         return new ResponseEntity<>(categoryService.save(categoryDto), HttpStatus.CREATED);
     }
 
     @Override
-    public ResponseEntity<CategoryDto> updateCategory(CategoryDto categoryDto) {
+    // VALIDATION FIX #1: Add @Valid annotation to enable input validation
+    public ResponseEntity<CategoryDto> updateCategory(@Valid CategoryDto categoryDto) {
         return new ResponseEntity<>(categoryService.save(categoryDto), HttpStatus.CREATED);
     }
 
