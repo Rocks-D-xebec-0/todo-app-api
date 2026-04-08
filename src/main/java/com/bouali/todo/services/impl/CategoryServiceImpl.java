@@ -10,6 +10,7 @@ import com.bouali.todo.validators.CategoryValidator;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZonedDateTime;
 import java.util.List;
@@ -17,6 +18,8 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+// TRANSACTION FIX #1: Add @Transactional at class level for better consistency
+@Transactional(readOnly = false)
 public class CategoryServiceImpl implements CategoryService {
 
     @Autowired
@@ -33,6 +36,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    // TRANSACTION FIX #1: Read-only transaction for better performance
+    @Transactional(readOnly = true)
     public List<CategoryDto> findAll() {
         return categoryRepository.findAll().stream()
                 .map(CategoryDto::fromEntity)
@@ -40,6 +45,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    // TRANSACTION FIX #1: Read-only transaction for better performance
+    @Transactional(readOnly = true)
     public CategoryDto findById(Long id) {
         if (id == null) {
             log.error("Category id is null");
@@ -50,6 +57,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    // TRANSACTION FIX #1: Read-only transaction for better performance
+    @Transactional(readOnly = true)
     public List<CategoryDto> findAllByUserId(Long userId) {
         return categoryRepository.findCategoryByUserId(userId).stream()
                 .map(CategoryDto::fromEntity)
@@ -66,6 +75,8 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
     @Override
+    // TRANSACTION FIX #1: Read-only transaction for better performance
+    @Transactional(readOnly = true)
     public List<CategoryDto> getAllTodoByCategoriesForToday(Long userId) {
         return categoryRepository.getAllTodoByCategoriesForToday(ZonedDateTime.now().withHour(0).withMinute(0),
                 ZonedDateTime.now().withHour(23).withMinute(59), userId)
